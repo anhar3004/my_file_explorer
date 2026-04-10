@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// Struktur tabel
+model FileItem {
+  id        Int        @id @default(autoincrement())
+  name      String
+  isFolder  Boolean    @default(true) 
+  parentId  Int?     
+  
+  parent    FileItem?  @relation("NodeHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children  FileItem[] @relation("NodeHierarchy")
+  createdAt DateTime   @default(now())
+
+  @@index([parentId])
+}
